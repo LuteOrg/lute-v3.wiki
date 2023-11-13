@@ -49,9 +49,8 @@ flit publish --repository testpypi
 # deactivate, switch to new folder for testing.
 deactivate
 
-cd ..
-mkdir -p lute-v3-${VERSION}
-cd lute-v3-${VERSION}
+mkdir -p ../lute-v3-${VERSION}
+pushd ../lute-v3-${VERSION}
 
 rm -rf .venv
 python3.8 -m venv .venv
@@ -73,6 +72,9 @@ python -m lute.main
 # ... Ctl-C when done
 
 deactivate
+
+popd
+source .venv/bin/activate
 ```
 
 ## 4. Bump version to final value x.y.z., but don't commit it yet!
