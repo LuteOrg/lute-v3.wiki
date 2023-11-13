@@ -1,9 +1,9 @@
 > These notes need some revision, but the idea is there.
 > Some of the points from the lutev2 making_a_release.md need to be pulled in here as well.
 
-The release process:
+The release process.  Steps are in order:
 
-## 1. Test and re-baseline
+## Test and re-baseline
 
 ```
 inv full
@@ -11,14 +11,14 @@ inv db.reset
 inv db.export.baseline
 ```
 
-## 2a.  Get the old version
+## Get the old version
 
 ```
 OLDVERSION=$(python -c "import lute; print(lute.__version__)")
 echo "CURRENT VERSION: ${OLDVERSION}"
 ```
 
-## 2. Bump version to x.y.z.dev1
+## Bump version to x.y.z.dev1
 
 Version is in `lute/__init__.py`
 
@@ -38,7 +38,7 @@ git commit -m "Pre-release ${VERSION}"
 
 See "Versioning" below.
 
-## 3. Pre-release to testpypi, testing
+## Pre-release to testpypi, testing
 
 The pre-release to testpypi uncovers any packaging issues.
 
@@ -77,11 +77,7 @@ popd
 source .venv/bin/activate
 ```
 
-## 4. Bump version to final value x.y.z., but don't commit it yet!
-
-Version is in `lute/__init__.py`
-
-## 5. Generate the change log (to use new version number)
+## Generate the change log (to use new version number)
 
 ```
 ./utils/dump_changelog.sh $OLDVERSION
@@ -94,7 +90,7 @@ git add docs/CHANGELOG.md
 git commit -m "Changelog."
 ```
 
-## 4. Bump version to final value x.y.z, commit.
+## Bump version to final value x.y.z, commit.
 
 Version is in `lute/__init__.py`
 
@@ -110,7 +106,7 @@ fi
 git commit -m "Version ${VERSION}"
 ```
 
-## 5. Release to pypi and check
+## Release to pypi and check
 
 flit publish --repository pypi
 
@@ -126,7 +122,7 @@ python -m lute.main
 # Ctl-C
 ```
 
-## 6. Tag and push to GitHub
+## Tag and push to GitHub
 
 git tag $VERSION HEAD
 git push origin $VERSION
@@ -135,10 +131,10 @@ On github, make a release, using notes from the generated log
 
 > have to think about when to do this a bit more ...
 
-## 7. Release to docker hub
+## Release to docker hub
 
 DO_PUSH=1 ./docker/build_all.sh
 
-## 8. Announcements
+## Announcements
 
 On Discord etc.
