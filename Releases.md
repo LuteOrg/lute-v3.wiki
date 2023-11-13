@@ -67,6 +67,9 @@ echo "Pulling version ${VERSION}"
 #
 pip install --upgrade -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ lute3==${VERSION}
 
+# Maybe delete old app files:
+rm -rf /Users/jeff/Library/Application\ Support/Lute3
+
 # Run and check
 python -m lute.main
 # ... Ctl-C when done
@@ -108,7 +111,11 @@ git commit -m "Version ${VERSION}"
 
 ## Release to pypi and check
 
+```
 flit publish --repository pypi
+```
+
+Optional check:
 
 ```
 cd lute-v3-test
