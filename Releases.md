@@ -131,10 +131,12 @@ python -m lute.main
 
 ## Tag and push to GitHub
 
+```
 git tag $VERSION HEAD
 git push origin $VERSION
+```
 
-On github, make a release, using notes from the generated log
+Then go to [https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new), make a release, using notes from the changelog.
 
 > have to think about when to do this a bit more ...
 
