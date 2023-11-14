@@ -48,7 +48,7 @@ flit publish --repository testpypi
 ```
 
 
-## Pre-release to testpypi, testing
+## Testing pre-release
 
 The pre-release to testpypi uncovers any packaging issues.
 
@@ -87,9 +87,19 @@ popd
 source .venv/bin/activate
 ```
 
-## Generate the change log (to use new version number)
+## Bump version, generate the change log
+
+Version is in `lute/__init__.py`
 
 ```
+VERSION=$(python -c "import lute; print(lute.__version__)")
+if [[ "$VERSION" == *"dev"* ]]; then
+   echo "STILL HAS dev, please fix"
+   exit 1
+else
+   echo "Version ${VERSION}"
+fi
+
 ./utils/dump_changelog.sh $OLDVERSION
 ```
 
@@ -100,19 +110,10 @@ git add docs/CHANGELOG.md
 git commit -m "Changelog."
 ```
 
-## Bump version to final value x.y.z, commit, push everywhere.
-
-Version is in `lute/__init__.py`
+## Commit, push everywhere.
 
 ```
 git add -u
-VERSION=$(python -c "import lute; print(lute.__version__)")
-if [[ "$VERSION" == *"dev"* ]]; then
-   echo "STILL HAS dev, please fix"
-   exit 1
-else
-   echo "Version ${VERSION}"
-fi
 git commit -m "Version ${VERSION}"
 
 push push origin master
