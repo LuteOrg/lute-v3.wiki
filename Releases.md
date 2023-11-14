@@ -3,12 +3,21 @@
 
 The release process.  Steps are in order:
 
-## Test and re-baseline
+## Re-baseline
+
+```
+inv db.reset
+inv db.export.baseline
+git add lute/db/schema/baseline.sql
+git commit -m "Re-baseline."
+```
+
+## Test if needed, or check release commit status
+
+https://github.com/jzohrab/lute-v3/actions
 
 ```
 inv full
-inv db.reset
-inv db.export.baseline
 ```
 
 ## Get the old version
@@ -18,7 +27,7 @@ OLDVERSION=$(python -c "import lute; print(lute.__version__)")
 echo "CURRENT VERSION: ${OLDVERSION}"
 ```
 
-## Bump version to x.y.z.dev1
+## Bump version to x.y.z.dev1, release to testpypi
 
 Version is in `lute/__init__.py`
 
@@ -34,18 +43,16 @@ else
    exit 1
 fi
 git commit -m "Pre-release ${VERSION}"
+
+flit publish --repository testpypi
 ```
 
-See "Versioning" below.
 
 ## Pre-release to testpypi, testing
 
 The pre-release to testpypi uncovers any packaging issues.
 
 ```
-# from lute-v3 dir
-flit publish --repository testpypi
-
 # deactivate, switch to new folder for testing.
 deactivate
 
@@ -53,7 +60,7 @@ mkdir -p ../lute-v3-${VERSION}
 pushd ../lute-v3-${VERSION}
 
 rm -rf .venv
-python3.8 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 
 echo
@@ -93,7 +100,7 @@ git add docs/CHANGELOG.md
 git commit -m "Changelog."
 ```
 
-## Bump version to final value x.y.z, commit.
+## Bump version to final value x.y.z, commit, push everywhere.
 
 Version is in `lute/__init__.py`
 
@@ -107,42 +114,35 @@ else
    echo "Version ${VERSION}"
 fi
 git commit -m "Version ${VERSION}"
-```
 
-## Release to pypi and check
-
-```
+push push origin master
+git tag $VERSION HEAD
+git push origin $VERSION
 flit publish --repository pypi
+DO_PUSH=1 ./docker/build_all.sh
 ```
 
-Optional check:
+### Optional pypi check
 
 ```
-cd lute-v3-test
 deactivate
-rm -rf .venv
-python3.8 -m venv .venv
+
+mkdir -p ../lute-v3-${VERSION}
+pushd ../lute-v3-${VERSION}
+python3 -m venv .venv
 source .venv/bin/activate
+
+echo
+echo "Pulling version ${VERSION}"
 pip install lute3
 python -m lute.main
 # check
 # Ctl-C
 ```
 
-## Tag and push to GitHub
+## Make GitHub release with notes
 
-```
-git tag $VERSION HEAD
-git push origin $VERSION
-```
-
-Then go to [https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new), make a release, using notes from the changelog.
-
-> have to think about when to do this a bit more ...
-
-## Release to docker hub
-
-DO_PUSH=1 ./docker/build_all.sh
+[https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new)
 
 ## Announcements
 
