@@ -34,7 +34,6 @@ Version is in `lute/__init__.py`
 **DON'T FORGET THE dev1**
 
 ```
-git add lute/__init__.py
 VERSION=$(python -c "import lute; print(lute.__version__)")
 if [[ "$VERSION" == *"dev"* ]]; then
    echo "$VERSION   (dev confirmed)"
@@ -42,6 +41,7 @@ else
    echo "MISSING dev, please fix"
    exit 1
 fi
+git add lute/__init__.py
 git commit -m "Pre-release ${VERSION}"
 
 flit publish --repository testpypi
@@ -87,7 +87,7 @@ popd
 source .venv/bin/activate
 ```
 
-## Bump version, generate the change log
+## Bump version (don't commit), generate the change log
 
 Version is in `lute/__init__.py`
 
