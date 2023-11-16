@@ -1,6 +1,63 @@
 > These notes need some revision, but the idea is there.
 > Some of the points from the lutev2 making_a_release.md need to be pulled in here as well.
 
+---
+
+# Release process, dogfooding and then release
+
+## Part 1: release beta
+
+Assuming working on the `develop` branch and all tests passing after baselining, this process is:
+
+### create beta commit x.y.z.b1 and tag (no changelog), push to pypi
+
+```
+VERSION=$(python -c "import lute; print(lute.__version__)")
+if [[ "$VERSION" == *"b"* ]]; then
+   echo "$VERSION  (beta confirmed)"
+else
+   echo "MISSING b, please fix"
+   exit 1
+fi
+git add lute/__init__.py
+git commit -m "Beta release ${VERSION}"
+git tag $VERSION HEAD
+git push origin $VERSION
+
+flit publish --repository pypi
+
+echo "Pushed beta:"
+echo $VERSION
+```
+
+### pull pypi into prod environment, dogfood
+
+Go to prod environment:
+
+```
+# Ctl-C prod env -
+
+# Set the version
+VERSION=
+
+# Update
+echo "Pulling version ${VERSION}"
+pip install lute3==${VERSION}
+python -m lute.main --config ./config.yml
+```
+
+## Part 2: release
+
+* get the version in beta
+* new release off of that beta version, bump to next version number
+* generate change log
+* commit and tag
+* push everything
+
+---
+
+# "Old" release process - no dogfooding
+
 The release process.  Steps are in order:
 
 ## Re-baseline
