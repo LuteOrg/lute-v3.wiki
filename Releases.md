@@ -7,7 +7,11 @@
 
 ## Part 1: release beta
 
-Assuming working on the `develop` branch and all tests passing after baselining, this process is:
+Assuming working on the `develop` branch and all tests passing after baselining.
+
+```
+gh run list -b <branchname>   # check branch status
+```
 
 ### create beta commit x.y.z.b1 and tag (no changelog), push to pypi
 
