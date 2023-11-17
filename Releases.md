@@ -181,7 +181,7 @@ push push origin master
 git tag $VERSION HEAD
 git push origin $VERSION
 flit publish --repository pypi
-DO_PUSH=1 ./docker/build_all.sh
+./docker/build_all.sh
 ```
 
 ### Optional pypi check
