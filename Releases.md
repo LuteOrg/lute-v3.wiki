@@ -52,6 +52,8 @@ python -m lute.main --config ./config.yml
 
 ## Part 2: release
 
+See [final release](#final-release), below
+
 * get the version in beta
 * new release off of that beta version, bump to next version number
 * generate change log
