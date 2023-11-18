@@ -64,7 +64,9 @@ python -m lute.main --config ./config.yml
 
 The release process.  Steps are in order:
 
-## Re-baseline
+## Pre-release
+
+### Re-baseline
 
 ```
 inv db.reset
@@ -73,7 +75,7 @@ git add lute/db/schema/baseline.sql
 git commit -m "Re-baseline."
 ```
 
-## Test if needed, or check release commit status
+### Test if needed, or check release commit status
 
 https://github.com/jzohrab/lute-v3/actions
 
@@ -81,14 +83,14 @@ https://github.com/jzohrab/lute-v3/actions
 inv full
 ```
 
-## Get the old version
+### Get the old version
 
 ```
 OLDVERSION=$(python -c "import lute; print(lute.__version__)")
 echo "CURRENT VERSION: ${OLDVERSION}"
 ```
 
-## Bump version to x.y.z.dev1, release to testpypi
+### Bump version to x.y.z.dev1, release to testpypi
 
 Version is in `lute/__init__.py`
 
@@ -109,7 +111,7 @@ flit publish --repository testpypi
 ```
 
 
-## Testing pre-release
+### Testing pre-release
 
 The pre-release to testpypi uncovers any packaging issues.
 
@@ -148,7 +150,9 @@ popd
 source .venv/bin/activate
 ```
 
-## Bump version (don't commit), generate the change log
+## Final release
+
+### Bump version (don't commit), generate the change log
 
 Version is in `lute/__init__.py`
 
@@ -171,7 +175,7 @@ git add docs/CHANGELOG.md
 git commit -m "Changelog."
 ```
 
-## Commit, push everywhere.
+### Commit, push everywhere.
 
 ```
 git add -u
@@ -202,10 +206,10 @@ python -m lute.main
 # Ctl-C
 ```
 
-## Make GitHub release with notes
+### Make GitHub release with notes
 
 [https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new)
 
-## Announcements
+### Announcements
 
 On Discord etc.
