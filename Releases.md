@@ -121,7 +121,11 @@ git push origin master
 # Done.
 ```
 
-## Optional pypi check
+# Verifying releases (optional??)
+
+## Pip
+
+**NOTE this pip test will use the default database (as determined by PlatformDirs).**
 
 ```
 deactivate
@@ -137,7 +141,38 @@ pip install lute3
 python -m lute.main
 # check
 # Ctl-C
+deactivate
+
+popd
+source .venv/bin/activate
 ```
+
+## Docker
+
+In a testing folder, create the following docker-compose.yml:
+
+```
+version: '3.9'
+services:
+  lute:
+    image: jzohrab/lute3:latest
+    # image: testlocal:latest
+    ports:
+      - 5000:5000
+    volumes:
+      - ./data:/lute_data
+      - ./backups:/lute_backup
+```
+
+Then
+
+```
+docker compose pull
+docker compose up
+# verify, then Ctl-C
+```
+
+# Publicize
 
 ## Make GitHub release with notes
 
