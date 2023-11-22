@@ -103,6 +103,8 @@ git commit -m "Changelog."
 
 ## Commit, push everywhere.
 
+Start Docker Desktop (need for buildx).
+
 ```
 git add -u
 git commit -m "Version ${VERSION}"
