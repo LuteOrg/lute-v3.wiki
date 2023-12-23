@@ -15,7 +15,7 @@ haven't yet had time to document them.
 
 Lute has a few requirements for code:
 
-* code must be "black formatted" (https://github.com/psf/black)
+* python code must be "black formatted" (https://github.com/psf/black)
 * pylint must pass
 * all unit and acceptance tests pass
 
@@ -23,6 +23,35 @@ All of these are checked in CI and won't be relaxed.  You can check
 all of these with `inv full`.
 
 The git pre-commit hooks check black and pylint.
+
+# Contribution branches
+
+Any code contributions should be branched off of the `develop` branch
+in the main Lute repository.  In summary:
+
+```
+# Add the main repo as a remote, if you haven't got that already:
+git remote add upstream git@github.com:jzohrab/lute-v3.git
+
+# Pull down the latest code into your repository:
+git fetch upstream
+
+# Make your branch:
+git checkout upstream/develop -b <your_branch_name>
+
+# Then do your work, commit, and push to your fork, etc.
+```
+
+Any PR that contains extraneous commits will be rejected.
+
+# PR notes
+
+## Do One Thing
+
+A patch or pull request should be the minimum necessary to address one issue.
+Please don't make a pull request for a bunch of unrelated changes, as they are
+difficult to review and will be rejected - split them up into separate
+requests instead.
 
 ## Adding tests
 
@@ -37,14 +66,7 @@ cases, that's pretty quick.
 
 ## Code Style
 
-`black`.  done.
-
-## Do One Thing
-
-A patch or pull request should be the minimum necessary to address one issue.
-Please don't make a pull request for a bunch of unrelated changes, as they are
-difficult to review and will be rejected - split them up into separate
-requests instead.
+For python, the code uses `black`.
 
 ## Pull requests
 
