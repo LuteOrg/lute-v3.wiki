@@ -1,5 +1,3 @@
-# Contributing Code
-
 Hi there!
 
 Contributions are great, but I also need to manage them as sometimes

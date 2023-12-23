@@ -1,5 +1,3 @@
-# Architecture
-
 As I don't know if anyone will ever read this, I'll keep this very high level for now, where I feel it's necessary.
 
 # Directories
