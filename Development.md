@@ -4,6 +4,7 @@
 
 * To work on Lute v3, you'll need at least Python 3.8 and pip.  You'll probably want to use some kind of virtual environments; I use venv and so will write that out here.
 * Note that GitHub CI tests Python versions 3.8 through 3.11, as we can't be sure what version of Python users have, so stay away from newer language features.
+* Install MeCab according to your platform as described on the [User Installation Page](https://jzohrab.github.io/lute-manual/install/mecab.html). This is required for passing unit tests irrespective of whether you are developing features relevant to the Japanese language.
 
 ## dependencies
 
