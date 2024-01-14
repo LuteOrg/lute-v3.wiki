@@ -66,7 +66,7 @@ to do a full pylint, test, acceptance, and playwright test run.  This should com
 
 # Development
 
-You may/may not find the overview docs of [Lute's architecture](./architecture.md) useful ... let me know.
+You may/may not find the overview docs of [Lute's architecture](./Architecture) useful ... let me know.
 
 ## Commit hooks
 
