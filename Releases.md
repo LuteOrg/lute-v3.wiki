@@ -172,12 +172,10 @@ docker compose up
 # verify, then Ctl-C
 ```
 
-# Publicize
+# Publicize and wrap up
 
-## Make GitHub release with notes
-
-[https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new)
-
-## Announcements
-
-On Discord etc.
+* **Update manual !!!**
+* Record YouTube video?
+* Make GitHub release with notes - [https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new)
+* Announcements - On Discord etc.
+* Close any completed GitHub issues.
