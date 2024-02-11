@@ -118,6 +118,10 @@ git checkout master
 git merge $VERSION
 git push origin master
 
+git checkout develop
+git merge master
+git push origin develop
+
 # Done.
 ```
 
