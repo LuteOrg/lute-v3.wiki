@@ -73,17 +73,14 @@ pip install lute3==${VERSION}
 python -m lute.main --config ./config.yml
 ```
 
-# Part 2: release from beta tag
+# Part 2: release from beta or develop tag
 
-## Check out the beta tag as a release branch.
+## Check out the beta tag as a release branch?
 
 ```
 BETATAG=
 git checkout $BETATAG -b release_${BETATAG}
-
-# Check for master hotfixes ... if there is anything here,
-# that would be bad.
-git log HEAD..master --oneline
+git log HEAD..master --oneline    # check for hotfixes
 ```
 
 ## Determine next version number.
@@ -91,6 +88,7 @@ git log HEAD..master --oneline
 Lute versions are `x.y.z` format.  `y` should change if there is a db schema change.  To check:
 
 ```
+git tag --list | tail -n 2
 git diff <OLD_VERSION>...HEAD --stat -- lute/db/schema/migrations
 ```
 
