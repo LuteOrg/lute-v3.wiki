@@ -89,7 +89,9 @@ Lute versions are `x.y.z` format.  `y` should change if there is a db schema cha
 
 ```
 git tag --list | tail -n 2
-git diff <OLD_VERSION>...HEAD --stat -- lute/db/schema/migrations
+OLD_VERSION=?
+
+git diff $OLD_VERSION...HEAD --stat -- lute/db/schema/migrations
 ```
 
 ## Bump version (don't commit), generate the change log
@@ -105,7 +107,7 @@ else
    echo "Version ${VERSION}"
 fi
 
-./utils/dump_changelog.sh <OLDVERSION_HERE>
+./utils/dump_changelog.sh $OLD_VERSION
 ```
 
 Edit the change log, then
