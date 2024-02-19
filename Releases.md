@@ -25,6 +25,14 @@ Ensure all tests pass:
 gh run list -b <branchname>   # check branch status
 ```
 
+## Determine if need to bump minor version number
+
+Lute versions are `x.y.z` format.  `y` should change if there is a db schema change.  To check:
+
+```
+git diff <OLD_VERSION>...HEAD --stat -- lute/db/schema/migrations
+```
+
 ## create beta commit x.y.z.b1 and tag (no changelog), push to pypi
 
 Still on `develop`:
@@ -76,6 +84,14 @@ git checkout $BETATAG -b release_${BETATAG}
 # Check for master hotfixes ... if there is anything here,
 # that would be bad.
 git log HEAD..master --oneline
+```
+
+## Determine next version number.
+
+Lute versions are `x.y.z` format.  `y` should change if there is a db schema change.  To check:
+
+```
+git diff <OLD_VERSION>...HEAD --stat -- lute/db/schema/migrations
 ```
 
 ## Bump version (don't commit), generate the change log
