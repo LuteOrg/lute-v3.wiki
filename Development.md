@@ -126,7 +126,14 @@ Different platform architectures have this in different locations. :-/
 
 Datatables css and js was downloaded from https://datatables.net/download/index
 
-Selected: DataTables, Buttons, HTML5 export; downloaded minified and concat'd files and committed to lute/static/ dirs.
+Selected:
+
+* DataTables
+* Buttons
+  * HTML5 export
+  * Column visibility
+
+Downloaded minified and concat'd files and committed to lute/static/ dirs.
 
 ## read-only db during tests
 
