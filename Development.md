@@ -124,16 +124,7 @@ Different platform architectures have this in different locations. :-/
 
 ## datatables
 
-Datatables css and js was downloaded from https://datatables.net/download/index
-
-Selected:
-
-* DataTables
-* Buttons
-  * HTML5 export
-  * Column visibility
-
-Downloaded minified and concat'd files and committed to lute/static/ dirs.
+Datatables is used for the term and book listings.  See lute/static/vendor/datatables/README.md for notes about getting and updating it.
 
 ## read-only db during tests
 
