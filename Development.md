@@ -6,16 +6,22 @@
 * Note that GitHub CI tests Python versions 3.8 through 3.11, as we can't be sure what version of Python users have, so stay away from newer language features.
 * Install MeCab according to your platform as described on the [User Installation Page](https://jzohrab.github.io/lute-manual/install/mecab.html). This is required for passing unit tests irrespective of whether you are developing features relevant to the Japanese language.
 
-## dependencies
-
-Full (dev) dependencies are managed with pip:
-
-`pip install <pkg>; pip freeze > requirements.txt`
-
 
 ## Setup and verify your dev environment
 
-1. Clone as usual, checking out `master` (the current production branch).
+1. Clone as usual, then
+
+```
+# Check out the current development branch
+git checkout develop
+
+# Pull in submodules
+git submodule update --recursive
+```
+
+Submodules:
+
+* currently, only the language definitions, https://github.com/LuteOrg/lute-language-defs
 
 2. set up your virtual environment, install all dev dependencies from requirements.txt, activate it:
 
@@ -92,6 +98,14 @@ Some useful tasks:
 ## Database changes
 
 Database changes are _only_ managed through `lute.db.setup.migrator`.  To create a script, run `inv db.newscript <somesuffix>`, and edit the file to create a Sqlite-compliant change script.  See the existing scripts for examples.
+
+## Dependencies
+
+Full (dev) dependencies are managed with pip:
+
+`pip install <pkg>; pip freeze > requirements.txt`
+
+Make sure that your dependencies don't introduce other unexpected dependencies (e.g. that aren't under MIT licensing, that need compilers or build tools, etc).
 
 ## TODOs
 
