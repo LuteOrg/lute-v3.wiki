@@ -16,7 +16,8 @@
 git checkout develop
 
 # Pull in submodules
-git submodule update --recursive
+git submodule init
+git submodule update
 ```
 
 Submodules:
