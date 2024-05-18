@@ -48,6 +48,11 @@ Enabled parsers:
   * Lute Mandarin Chinese
 ```
 
+Things to check during dev:
+
+* you can load the preconfigured definition and story for languages using your parser
+* you can create a new language using your new parser
+
 ## Parser CI
 
 GitHub CI runs your parser tests.  It also does a code styling and linting check (using `black`), so if you open a PR and get failures, please investigate and fix them!
