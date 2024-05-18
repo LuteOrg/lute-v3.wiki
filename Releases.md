@@ -141,6 +141,8 @@ git push origin develop
 # Done.
 ```
 
+You may also need to [release some plugins](./Releasing-language-parser-plugins)
+
 # Verifying releases (optional??)
 
 ## Pip
