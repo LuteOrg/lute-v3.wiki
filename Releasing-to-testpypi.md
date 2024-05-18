@@ -1,6 +1,8 @@
 Releasing things to testpypi help check packaging etc.
 
-### Bump version to x.y.z.dev1, release to testpypi
+# Testing Lute
+
+## Bump version to x.y.z.dev1, release to testpypi
 
 Version is in `lute/__init__.py`
 
@@ -21,7 +23,7 @@ flit publish --repository testpypi
 ```
 
 
-### Testing pre-release
+## Testing pre-releases
 
 The pre-release to testpypi uncovers any packaging issues.
 
@@ -57,4 +59,36 @@ python -m lute.main
 deactivate
 
 popd
+```
+
+# Testing parser plugins
+
+Parser plugins are released independently of Lute.  For example, using `lute3-mandarin`:
+
+## Release
+
+```
+pushd plugins/lute-mandarin/
+flit publish --repository testpypi
+popd
+# Package is at https://test.pypi.org/project/lute3-mandarin/ 
+```
+
+## Test installation, first without the plugin:
+
+```
+mkdir <somedir>
+cd <somedir>
+python3 -m venv .venv
+source .venv/bin/activate
+pip install lute3==<VERSION_HERE>
+# create some config to point to a test data folder
+python -m lute.main
+```
+
+## Install the plugin
+
+```
+pip install -i https://test.pypi.org/simple/ --extra-index-url https://pypi.org/simple/ lute3-mandarin==0.0.1.dev2
+python -m lute.main
 ```
