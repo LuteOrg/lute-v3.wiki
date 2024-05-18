@@ -117,6 +117,10 @@ Todos are in the code as comments, e.g. `# TODO [<group name>:] detail`, `<!-- T
 
 Notes for building and running a Docker container are at ../docker/README.com.
 
+## Developing parser plugins
+
+As of v3.4.0, Lute supports a simple "language parser plugin" capability.  Set up your dev environment as explained on this page, and then head over to [Developing language parser plugins](./Developing_language_parser_plugins).
+
 # Misc dev notes
 
 ## Finding mecab.so for Docker
