@@ -81,7 +81,16 @@ Pre-commit hooks are installed with the `pre-commit install` step, and are run o
 
 ## Testing
 
-Testing is done with pytest and pytest-bdd.  Run them as usual: `pytest`, `pytest -s`, `pytest -k test_setup`, `pytest -m somemark`, etc.
+Testing is done with pytest and pytest-bdd.  Run them as usual:
+
+```
+pytest
+pytest path/to/file.py
+pytest -k filter_string
+pytest -m somemark
+pytest -s
+pytest -vv
+```
 
 ## `inv` or `invoke` for tasks
 
