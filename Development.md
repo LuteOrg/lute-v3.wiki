@@ -107,7 +107,11 @@ Some useful tasks:
 
 ## Database changes
 
-Database changes are _only_ managed through `lute.db.setup.migrator`.  To create a script, run `inv db.newscript <somesuffix>`, and edit the file to create a Sqlite-compliant change script.  See the existing scripts for examples.
+Database migrations are managed automatically when Lute starts up.  See the [DB schema README](https://github.com/LuteOrg/lute-v3/blob/master/lute/db/schema/README.md) for notes about how the schema changes are managed.
+
+DB migrations are stored in `/lute/db/schema/migrations`.  To create a script, run `inv db.newscript <somesuffix>`, and edit the file to create a Sqlite-compliant change script.  See the existing scripts for examples.
+
+When doing releases, the baseline database gets recreated as described in [Releases](./Releases) -- if you add a migration, you don't need to recreate the baseline.
 
 ## Dependencies
 
@@ -121,6 +125,8 @@ Make sure that your dependencies don't introduce other unexpected dependencies (
 
 Todos are in the code as comments, e.g. `# TODO [<group name>:] detail`, `<!-- TODO ... -->`.
 `inv todos` collects all of these in a simple report.
+
+The "group name" is arbitrary: it's used to group things together, which is handy when several locations need to be changed as a single unit of work.
 
 ## Docker
 
