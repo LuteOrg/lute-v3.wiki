@@ -177,7 +177,7 @@ WARNING  selenium.webdriver.common.selenium_manager:selenium_manager.py:139 The 
 
 
 ```
-brew upgrade chromedriver`
+brew upgrade chromedriver
 ```
 
 Then, on a Mac, have to "allow" it:
