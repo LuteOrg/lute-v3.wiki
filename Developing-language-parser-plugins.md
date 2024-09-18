@@ -19,7 +19,7 @@ The `pyproject.toml` file must define the `entry-points` as follows, to allow lu
 lute{lang} = "lute{lang}_parser.parser:{lang}Parser" 
 ```
 
-The `pyproject.toml` must also add Lute itself as a dependency (`>=3.4.0`, when the plugin capability was added), to have the parser use some of Lute's existing classes.
+The `pyproject.toml` must also add Lute itself as a dependency (`>=3.4.2`, when the plugin capability was added), to have the parser use some of Lute's existing classes.
 
 ### The parser class
 
