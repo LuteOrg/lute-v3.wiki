@@ -3,6 +3,8 @@ Release process, dogfooding and then release
 > These notes need some revision, but the idea is there.
 > Some of the points from the lutev2 making_a_release.md need to be pulled in here as well.
 
+**NOTE: go through the beta steps, even if not releasing a beta, as there may be important things to double-check.**
+
 ---
 
 # Part 1: release beta from `develop`
@@ -23,6 +25,14 @@ Ensure all tests pass:
 
 ```
 gh run list -b <branchname>   # check branch status
+```
+
+## Check if `pyproject.toml` needs updating
+
+CI and dev checks the packages, but the flit release to pypi uses `pyproject.toml`.  To check:
+
+```
+git diff <OLD_VERSION>...HEAD -- requirements.txt
 ```
 
 ## Determine if need to bump minor version number
