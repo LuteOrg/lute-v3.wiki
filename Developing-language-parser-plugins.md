@@ -6,6 +6,8 @@ Make sure you've read through the [Development](./Development) page too.
 
 When developing a new parser parser, you must create a new folder under plugins, following the naming convention `lute-{language}`.
 
+The template folder `plugins/_template_` has some stub files and things you'll likely need.  You can copy the folder `plugins/_template_` to a new folder named `plugins/lute-{language}` to help you get started.  See the `plugins/_template_/README.md` for notes on what to do with the files in your copied folder.
+
 ### The `pyproject.toml`
 
 In your folder, create a `pyproject.toml` file to define the project name and description.
