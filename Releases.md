@@ -24,7 +24,7 @@ git push origin develop
 Ensure all tests pass:
 
 ```
-gh run list -b <branchname>   # check branch status
+gh run list -b develop -L 5   # check branch status, last 5 runs only
 ```
 
 ## Check if `pyproject.toml` needs updating
@@ -32,7 +32,7 @@ gh run list -b <branchname>   # check branch status
 CI and dev checks the packages, but the flit release to pypi uses `pyproject.toml`.  To check:
 
 ```
-git diff <OLD_VERSION>...HEAD -- requirements.txt
+git diff $OLD_VERSION...HEAD -- requirements.txt
 ```
 
 ## Determine if need to bump minor version number
@@ -40,7 +40,7 @@ git diff <OLD_VERSION>...HEAD -- requirements.txt
 Lute versions are `x.y.z` format.  `y` should change if there is a db schema change.  To check:
 
 ```
-git diff <OLD_VERSION>...HEAD --stat -- lute/db/schema/migrations
+git diff $OLD_VERSION...HEAD --stat -- lute/db/schema/migrations
 ```
 
 ## create beta commit x.y.z.b1 and tag (no changelog), push to pypi
