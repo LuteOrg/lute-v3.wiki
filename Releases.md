@@ -217,4 +217,4 @@ docker compose up
 * Record YouTube video?
 * Make GitHub release with notes - [https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new)
 * Announcements - On Discord etc.
-* Close any completed GitHub issues.
+* Close any completed GitHub issues - [project board](https://github.com/orgs/LuteOrg/projects/2)
