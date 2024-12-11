@@ -116,7 +116,11 @@ When doing releases, the baseline database gets recreated as described in [Relea
 
 ## Dependencies: pip and flit
 
-Dependencies are managed with the `pyproject.toml` file, and installations of the dependencies are done using `flit`.
+Dependencies are managed with the `pyproject.toml` file, and installations of the dependencies are done using `flit`:
+
+```
+flit install --only-deps --deps develop
+```
 
 **IMPORTANT**: Make sure that your dependencies don't introduce other unexpected dependencies (e.g. that aren't under MIT licensing, that need compilers or build tools, etc), or other huge libraries!
 
