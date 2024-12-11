@@ -33,8 +33,9 @@ source .venv/bin/activate
 # verify version
 python --version
 
-# Install dev requirements (which include prod reqs)
-pip install -r requirements-dev.txt
+# Install dev and prod requirements using flit
+pip install flit
+flit install --only-deps --deps develop
 
 # Install pre-commit hooks (optional, but recommended):
 pre-commit install
@@ -115,20 +116,9 @@ When doing releases, the baseline database gets recreated as described in [Relea
 
 ## Dependencies: pip and flit
 
-Dependencies are managed with pip freeze, and are in `requirements.txt` (prod) and `requirements-dev.txt` (dev, prod pulled in by reference).
+Dependencies are managed with the `pyproject.toml` file, and installations of the dependencies are done using `flit`.
 
-Make sure any new dependencies are added to the correct file!
-
-Basic pip doesn't have a good way to manage prod vs dev dependencies, as far as I know.  If you add any new dependencies, first add them to `requirements-all.txt`:
-
-`pip install <pkg>; pip freeze > requirements-all.txt`
-
-and then **add any new lines in that file to `requirements.txt` or `requirements-dev.txt` as appropriate.**  Then commit all `requirements*.txt` files.
-
-**IMPORTANT NOTES**
-
-* When you add something to `requirements.txt`, you must also add it to the `pyproject.toml`, as Flit (the build/release tool) doesn't use the requirements file.
-* Make sure that your dependencies don't introduce other unexpected dependencies (e.g. that aren't under MIT licensing, that need compilers or build tools, etc).
+**IMPORTANT**: Make sure that your dependencies don't introduce other unexpected dependencies (e.g. that aren't under MIT licensing, that need compilers or build tools, etc), or other huge libraries!
 
 ## TODOs
 
