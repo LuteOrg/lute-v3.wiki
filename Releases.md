@@ -144,9 +144,9 @@ You may also need to [release some plugins](./Releasing-language-parser-plugins)
 
 ## Build Docker images
 
-**Docker images are built using the latest releases on PyPi.**
+Docker images are built using source code (and flit dependency installs).
 
-Start Docker Desktop (need for buildx).
+Start Docker Desktop (need for buildx), then:
 
 ```
 ./docker/build_all.sh
