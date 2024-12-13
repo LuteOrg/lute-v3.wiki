@@ -27,14 +27,6 @@ Ensure all tests pass:
 gh run list -b develop -L 5   # check branch status, last 5 runs only
 ```
 
-## Check if `pyproject.toml` needs updating
-
-CI and dev checks the packages, but the flit release to pypi uses `pyproject.toml`.  To check:
-
-```
-git diff $OLD_VERSION...HEAD -- requirements.txt
-```
-
 ## Determine if need to bump minor version number
 
 Lute versions are `x.y.z` format.  `y` should change if there is a db schema change.  To check:
