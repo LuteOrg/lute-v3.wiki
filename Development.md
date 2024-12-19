@@ -93,6 +93,14 @@ pytest -s
 pytest -vv
 ```
 
+## Code changes and commit messages
+
+The usual notes here.  Some of these guidelines are really done by "feel", so chat with devs on Discord or in PRs as needed.
+
+* Try to keep your PR minimal, only change what you mean to change.  If your PR introduces a ton of reformatting, moving around, etc, it might be rejected for sanity's sake.
+* Make nice commit messages (see https://cbea.ms/git-commit/ for notes).  You don't need to go overboard if the code is self-explanatory, but a brief summary is often good.
+* if you make code changes, don't forget to lint your submission (`inv lint`), and keep an eye on GitHub CI failures for your branch.
+
 ## `inv` or `invoke` for tasks
 
 Lute3 uses [Invoke](https://docs.pyinvoke.org/en/stable/index.html) to run tasks.  Tasks are in `tasks.py`.  See `inv --list` for commands.
