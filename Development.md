@@ -180,7 +180,7 @@ I couldn't find a better way to kill this process than do a full machine restart
 
 ## Acceptance tests suddenly failing
 
-Worning during run of tests with `inv accept --exitfail`:
+Warning during run of tests with `inv accept --exitfail`:
 
 ```
 WARNING  selenium.webdriver.common.selenium_manager:selenium_manager.py:139 The chromedriver version (118.0.5993.70) detected in PATH at /opt/homebrew/bin/chromedriver might not be compatible with the detected chrome version (119.0.6045.105); currently, chromedriver 119.0.6045.105 is recommended for chrome 119.*, so it is advised to delete the driver in PATH and retry
