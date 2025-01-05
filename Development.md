@@ -9,7 +9,7 @@
 
 ## Setup and verify your dev environment
 
-### Clone
+### 1. Clone
 
 ```
 # ... usual cloning steps here
@@ -21,7 +21,7 @@ git submodule update
 
 Lute uses git submodules for the language definitions (https://github.com/LuteOrg/lute-language-defs)
 
-### Virtual env and dependencies
+### 2. Virtual env and dependencies
 
 ```shell
 python3.8 -m venv .venv     # Your python version may vary
@@ -35,7 +35,7 @@ flit install --only-deps --deps develop
 pre-commit install         # pre-commit hooks (recommended)
 ```
 
-### Install acceptance testing tools
+### 3. Install acceptance testing tools
 
 Lute uses python splinter and playwright, so you'll need to install ChromeDriver and Playwright browsers
 
@@ -47,7 +47,7 @@ xattr -d com.apple.quarantine /opt/homebrew/bin/chromedriver
 playwright install
 ```
 
-### `config.yml`
+### 4. `config.yml`
 
 Copy `lute/config/config.yml.example` to `lute/config/config.yml`.  Set the following parameters:
 
@@ -64,7 +64,7 @@ If you're going to work on Lute, you'll need to run unit tests.  The unit tests 
 
 This *ensures* that you won't accidentally run the tests against your real Lute data.  I work with this by having two completely separate environments: one for dev work, and one for real Lute usage.  My prod data (actual data) stays in the latter.
 
-### Start Lute to verify
+### 5. Start Lute to verify
 
 ```shell
 source .venv/bin/activate      # if necessary
@@ -75,7 +75,7 @@ python -m lute.main
 deactivate
 ```
 
-### Do initial run of all tests
+### 6. Run tests locally to verify
 
 Shut down your dev instance of Lute if it's running, and then run
 
