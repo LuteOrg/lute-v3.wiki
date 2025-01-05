@@ -43,30 +43,51 @@ pre-commit install
 deactivate
 ```
 
-3. Copy `lute/config/config.yml.example` to `lute/config/config.yml`, making changes as you see fit.
+3. Install ChromeDriver and Playwright browsers
 
-If you're going to work on Lute, you're going to want to run unit tests.  The unit tests are **destructive**, in that they **wipe and reset the configured database.**
+MacOS:
 
-To guard against mistakes, the `DBNAME` in your config.yml must start with `test_`, `DATAPATH` must be set, and the `ENV` must be `dev`.  This *ensures* that you won't accidentally run the tests against your real Lute data.  I work with this by having two completely separate environments: one for dev work, and one for real Lute usage.  My prod data (actual data) stays in the latter.
+Install ChromeDriver using Homebrew, remove from quarantine
 
-4. Start lute up, ensure it's configured correctly
-
+```shell
+brew install --cask chromedriver
+xattr -d com.apple.quarantine /opt/homebrew/bin/chromedriver
+playwright install
 ```
+
+4. Copy `lute/config/config.yml.example` to `lute/config/config.yml`
+
+Set the following parameters
+
+* `ENV`: `prod` for production or `dev` for development
+* `DBNAME`: filename for the database (must be prefixed with `test_` to run tests)
+* `DATAPATH`: the full path to the folder used to store data (such as `/Users/xyz/Documents/lute_data`)
+* `BACKUP_PATH`: the full path to the folder used to store backups (such as `/Users/xyz/Documents/lute_backup`)
+
+If you're going to work on Lute, you'll need to run unit tests.  The unit tests are **destructive**, in that they **wipe and reset the configured database.**  To guard against mistakes:
+
+* `ENV` must be `dev`
+* `DATAPATH` must be set
+* The `DBNAME` in your config.yml must start with `test_`
+
+This *ensures* that you won't accidentally run the tests against your real Lute data.  I work with this by having two completely separate environments: one for dev work, and one for real Lute usage.  My prod data (actual data) stays in the latter.
+
+5. Start lute up, ensure it's configured correctly
+
+```shell
 source .venv/bin/activate   # if necessary
-
 python -m lute.main
-
 # Open web browser to http://localhost:5000
 # ... work work work ...
 # When done, Ctl-C then
 deactivate
 ```
 
-5. Do initial run of all tests
+6. Do initial run of all tests
 
 Shut down your dev instance of Lute if it's running, and then run
 
-```
+```shell
 inv full
 ```
 
@@ -84,7 +105,7 @@ Pre-commit hooks are installed with the `pre-commit install` step, and are run o
 
 Testing is done with pytest and pytest-bdd.  Run them as usual:
 
-```
+```shell
 pytest
 pytest path/to/file.py
 pytest -k filter_string
@@ -126,7 +147,7 @@ When doing releases, the baseline database gets recreated as described in [Relea
 
 Dependencies are managed with the `pyproject.toml` file, and installations of the dependencies are done using `flit`:
 
-```
+```shell
 flit install --only-deps --deps develop
 ```
 
@@ -156,7 +177,7 @@ This is much tougher than it needs to be ...
 To find the correct path, first build and run the container,
 then connect to it, and find libmecab.so.2 like this:
 
-```
+```shell
 $ docker exec -it lute_v3-lute-1 bash
 root@cid/# which mecab
 /usr/bin/mecab
@@ -182,19 +203,15 @@ I couldn't find a better way to kill this process than do a full machine restart
 
 Warning during run of tests with `inv accept --exitfail`:
 
-```
+```shell
 WARNING  selenium.webdriver.common.selenium_manager:selenium_manager.py:139 The chromedriver version (118.0.5993.70) detected in PATH at /opt/homebrew/bin/chromedriver might not be compatible with the detected chrome version (119.0.6045.105); currently, chromedriver 119.0.6045.105 is recommended for chrome 119.*, so it is advised to delete the driver in PATH and retry
 ```
 
+The fix (on a Mac):
 
-```
+```shell
 brew upgrade chromedriver
-```
-
-Then, on a Mac, have to "allow" it:
-
-```
 /opt/homebrew/bin/chromedriver --version
 ```
 
-Will show message: "“chromedriver” can’t be opened because Apple cannot check it for malicious software."  Click "Show in Finder", then in Finder, click "Open" and say "OK" when it can't be verified.  Yes, this is a security risk.
+The above will show a message: "“chromedriver” can’t be opened because Apple cannot check it for malicious software."  Click "Show in Finder", then in Finder, click "Open" and say "OK" when it can't be verified.  Yes, this is a security risk.
