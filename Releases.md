@@ -119,16 +119,28 @@ git add docs/CHANGELOG.md
 git commit -m "Changelog."
 ```
 
-## Commit, make pypi releases
+## Commit, make pypi releases, docker images
+
+Start Docker Desktop (need for buildx).  Verify:
 
 ```
+docker buildx ls
+```
+
+Then:
+
+```
+# Tag
 git add -u
 git commit -m "Version ${VERSION}"
-
 git tag $VERSION HEAD
 git push origin $VERSION
-flit publish --repository pypi
 
+# Flit and docker
+flit publish --repository pypi
+./docker/build_all.sh
+
+# Update branches
 git checkout master
 git merge $VERSION
 git push origin master
@@ -137,20 +149,10 @@ git checkout develop
 git merge master
 git push origin develop
 
-# Done.
+# Done
 ```
 
 You may also need to [release some plugins](./Releasing-language-parser-plugins)
-
-## Build Docker images
-
-Docker images are built using source code (and flit dependency installs).
-
-Start Docker Desktop (need for buildx), then:
-
-```
-./docker/build_all.sh
-```
 
 # Verifying releases (optional??)
 
