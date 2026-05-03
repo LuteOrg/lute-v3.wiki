@@ -7,6 +7,11 @@ Release process, dogfooding and then release
 
 ---
 
+# Prep
+
+* ensure all git modules for lute/db/language_defs are up to date, with the latest PRs merged in in GitHub and fetched 
+* run all lint, black, tests locally
+
 # Part 1: release beta from `develop`
 
 On the `develop branch`
