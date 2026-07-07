@@ -37,12 +37,14 @@ gh run list -b develop -L 5   # check branch status, last 5 runs only
 Lute versions are `x.y.z` format.  `y` should change if there is a db schema change.  To check:
 
 ```
-git diff $OLD_VERSION...HEAD --stat -- lute/db/schema/migrations
+# run on the develop branch
+CURR_VERSION=$(python -c "import lute; print(lute.__version__)")
+git diff $CURR_VERSION...HEAD --stat -- lute/db/schema/migrations
 ```
 
 ## create beta commit x.y.z.b1 and tag (no changelog), push to pypi
 
-Still on `develop`:
+Still on `develop`, change the version but **don't commit it**!
 
 ```
 VERSION=$(python -c "import lute; print(lute.__version__)")
@@ -80,7 +82,7 @@ pip install lute3==${VERSION}
 python -m lute.main --config ./config.yml
 ```
 
-# Part 2: release from beta or develop tag
+# Part 2: release from beta tag or develop branch
 
 ## Check out the beta tag as a release branch?
 
@@ -95,9 +97,9 @@ git log HEAD..master --oneline    # check for hotfixes
 Lute versions are `x.y.z` format.  `y` should change if there is a db schema change.  To check:
 
 ```
-git tag --list | tail -n 2
-OLD_VERSION=?
+git tag --list | tail -n 2  # check if you want
 
+OLD_VERSION=$(python -c "import lute; print(lute.__version__)")
 git diff $OLD_VERSION...HEAD --stat -- lute/db/schema/migrations
 ```
 
