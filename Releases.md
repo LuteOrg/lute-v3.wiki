@@ -214,6 +214,7 @@ docker compose up
 
 # Publicize and wrap up
 
+* make sure `develop` and `master` are updated on origin repo
 * **Update manual !!!**
 * Record YouTube video?
 * Make GitHub release with notes - [https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new)
