@@ -217,8 +217,8 @@ docker compose up
 * make sure `develop` and `master` are updated on origin repo
 * **Update manual !!!**
 * If new language defs were added:
-** update the languages list
-** update the dictionaries list
+  * update the languages list
+  * update the dictionaries list
 * Record YouTube video?
 * Make GitHub release with notes - [https://github.com/jzohrab/lute-v3/releases/new](https://github.com/jzohrab/lute-v3/releases/new)
 * Announcements - On Discord etc.
