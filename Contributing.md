@@ -40,35 +40,11 @@ These are also checked in GitHub CI, and many PRs need revisions due to to faile
 
 # PR notes
 
-## Do One Thing
-
-A patch or pull request should be the minimum necessary to address one issue.
-
-PRs that contains extraneous commits will be rejected.
-
-Don't make a pull request for a bunch of unrelated changes, as they are
-difficult to review and will be rejected - split them up into separate
-requests instead.
-
-## Adding tests
-
-If your change is non-trivial and not covered by the existing unit
-tests, you'll need to add unit tests at the same time.
-
-The tests are written with pytest, there are many examples in the code.
-
-Some tests use pytest-bdd and features, which I found to be very
-expressive.  If we need to create new step definitions to cover your
-cases, that's pretty quick.
-
-## PR destination
-
-Pull requests should go to the `develop` branch.  The `develop` branch is later packaged for release.
+* **Do One Thing.** A patch or pull request should be the minimum necessary to address one issue.  Don't make a pull request for a bunch of unrelated changes, as they are difficult to review and will be rejected - split them up into separate requests instead.
+* **Avoid dependencies if possible.** Some dependencies are unavoidable, but too many dependencies are bad, and some dependencies should be avoided (due to size, performance, etc).
+* **Add tests.** If your change is non-trivial and not covered by the existing tests, you'll need to add new tests.  There are many examples in the code.  There are unit tests, and acceptance tests (at the browser level).
+* **PRs go to develop.** Pull requests should go to the `develop` branch.  The `develop` branch is later packaged for release.
 
 ## Slow PR merges hopefully never happen ...
 
-I apologize in advance if your PR doesn't get merged in right away.
-In software, there are few things are frustrating/disheartening as
-putting in time and effort, and having it go nowhere.  If I don't
-merge it quickly, I'll try to follow up with a comment, but ping me if
-I don't.
+I apologize in advance if your PR doesn't get merged in right away. In software, there are few things are frustrating/disheartening as putting in time and effort, and having it go nowhere.  If I don't merge it quickly, I'll try to follow up with a comment, but ping me if I don't.
