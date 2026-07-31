@@ -2,9 +2,9 @@ This wiki is for developer documentation.  User documentation is in the [user ma
 
 # Devs
 
+* [Contributing](./Contributing) - about contributing (:tada:).  **Read this please!**
 * [Architecture](./Architecture) - high-level overview of the code
 * [Development](./Development) - notes about setting up your dev environment
-* [Contributing](./Contributing) - about contributing (:tada:)
 
 # Ops
 
