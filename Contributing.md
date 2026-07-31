@@ -1,37 +1,21 @@
 Hi there!
 
-Contributions are great, but I also need to manage them as sometimes
-they can create a lot of discussion and work.
+Contributions are great, but we also need to manage them as they can sometimes cause a lot of churn, and it's demoralizing for devs to do work and have it go nowhere.
 
-If you are planning to contribute any non-trivial changes, please
-reach out to me (jz) on [Lute Discord](https://discord.gg/CzFUQP5m8u)
-or via [GitHub issues](https://github.com/jzohrab/lute-v3/issues)
-before you begin work.  We need to be sure that your changes fit
-within the Lute architecture, or make changes to the latter to support
-you, and I may have ideas about directions to go with changes but
-haven't yet had time to document them.
+# Before you start coding
 
-# General coding considerations
+If you're not sure what to work on, check the [GitHub issues](https://github.com/LuteOrg/lute-v3/issues).  There are also some [closed PRs tagged with "future-work"](https://github.com/LuteOrg/lute-v3/pulls?q=+is%3Aclosed+is%3Apr+label%3Afuture-work+) that may contain good starting points for work.
 
-Lute has a few requirements for code:
+If you want to contribute anything not covered by an existing issue, please reach out to me (jz) on [Lute Discord](https://discord.gg/CzFUQP5m8u) or via [GitHub issues](https://github.com/LuteOrg/lute-v3/issues).  We need to be sure that your changes fit
+within the Lute architecture, or maybe change things in Lute beforehand.  I also may have ideas about directions to go with changes but haven't yet had time to document them.
 
-* python code must be "black formatted" (https://github.com/psf/black)
-* pylint must pass
-* all unit and acceptance tests pass
+# Branching
 
-All of these are checked in CI and won't be relaxed.  You can check
-all of these with `inv full`.
-
-The git pre-commit hooks check black and pylint.
-
-# Contribution branches
-
-Any code contributions should be branched off of the `develop` branch
-in the main Lute repository.  In summary:
+All branches should be off of the `develop` branch.  In summary:
 
 ```
 # Add the main repo as a remote, if you haven't got that already:
-git remote add upstream git@github.com:jzohrab/lute-v3.git
+git remote add upstream git@github.com:LuteOrg/lute-v3.git
 
 # Pull down the latest code into your repository:
 git fetch upstream
@@ -39,17 +23,30 @@ git fetch upstream
 # Make your branch:
 git checkout upstream/develop -b <your_branch_name>
 
-# Then do your work, commit, and push to your fork, etc.
+# Then do your work.
 ```
 
-Any PR that contains extraneous commits will be rejected.
+# Code quality checks
+
+Check your code in your development environment:
+
+```
+inv black   # checks formatting; commit any changes
+inv lint    # checks style; all must pass
+inv full    # run tests
+```
+
+These are also checked in GitHub CI, and many PRs need revisions due to to failed checks, so check locally first.
 
 # PR notes
 
 ## Do One Thing
 
 A patch or pull request should be the minimum necessary to address one issue.
-Please don't make a pull request for a bunch of unrelated changes, as they are
+
+PRs that contains extraneous commits will be rejected.
+
+Don't make a pull request for a bunch of unrelated changes, as they are
 difficult to review and will be rejected - split them up into separate
 requests instead.
 
@@ -64,15 +61,9 @@ Some tests use pytest-bdd and features, which I found to be very
 expressive.  If we need to create new step definitions to cover your
 cases, that's pretty quick.
 
-## Code Style
+## PR destination
 
-For python, the code uses `black`.
-
-## Pull requests
-
-Pull requests should go to the `develop` branch of the repository.
-`lute-v3` uses "git flow" style branching, so all changes first go
-into the develop branch and then are packaged for release.
+Pull requests should go to the `develop` branch.  The `develop` branch is later packaged for release.
 
 ## Slow PR merges hopefully never happen ...
 
